@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+  
+  body {
+    @apply bg-dark-950 text-white font-sans;
+    background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e293b 100%);
+    min-height: 100vh;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-primary-600 to-primary-700 hover:from-primary-700 hover:to-primary-800 text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 shadow-lg hover:shadow-glow;
+  }
+
+  .btn-secondary {
+    @apply bg-dark-800 hover:bg-dark-700 text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 border border-dark-600 hover:border-primary-500;
+  }
+
+  .card {
+    @apply bg-dark-900/50 backdrop-blur-sm border border-dark-700 rounded-xl p-6 shadow-xl;
+  }
+
+  .input-field {
+    @apply bg-dark-800 border border-dark-600 rounded-lg px-4 py-2 text-white placeholder-dark-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all duration-200;
+  }
+
+  .allergen-icon {
+    @apply w-12 h-12 rounded-full flex items-center justify-center text-white font-bold text-lg shadow-lg transition-all duration-300 hover:scale-110 cursor-pointer;
+  }
+
+  .allergen-food {
+    @apply bg-gradient-to-br from-red-500 to-red-600 hover:shadow-red-500/50;
+  }
+
+  .allergen-environmental {
+    @apply bg-gradient-to-br from-green-500 to-green-600 hover:shadow-green-500/50;
+  }
+
+  .allergen-medication {
+    @apply bg-gradient-to-br from-amber-500 to-amber-600 hover:shadow-amber-500/50;
+  }
+
+  .allergen-contact {
+    @apply bg-gradient-to-br from-purple-500 to-purple-600 hover:shadow-purple-500/50;
+  }
+
+  .allergen-insect {
+    @apply bg-gradient-to-br from-pink-500 to-pink-600 hover:shadow-pink-500/50;
+  }
+
+  .allergen-other {
+    @apply bg-gradient-to-br from-gray-500 to-gray-600 hover:shadow-gray-500/50;
+  }
+
+  .chat-message-user {
+    @apply bg-primary-600 text-white rounded-2xl rounded-br-md px-4 py-2 max-w-xs ml-auto;
+  }
+
+  .chat-message-bot {
+    @apply bg-dark-800 text-white rounded-2xl rounded-bl-md px-4 py-2 max-w-xs mr-auto border border-dark-600;
+  }
+
+  .loading-dots {
+    @apply flex space-x-1;
+  }
+
+  .loading-dot {
+    @apply w-2 h-2 bg-primary-500 rounded-full animate-bounce;
+  }
+
+  .loading-dot:nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  .loading-dot:nth-child(3) {
+    animation-delay: 0.2s;
+  }
+
+  .navbar-glass {
+    @apply bg-dark-900/80 backdrop-blur-md border-b border-dark-700;
+  }
+
+  .hero-gradient {
+    background: linear-gradient(135deg, 
+      rgba(59, 130, 246, 0.1) 0%, 
+      rgba(147, 51, 234, 0.1) 50%, 
+      rgba(236, 72, 153, 0.1) 100%);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-400 to-purple-400 bg-clip-text text-transparent;
+  }
+
+  .border-gradient {
+    border-image: linear-gradient(135deg, #3b82f6, #8b5cf6, #ec4899) 1;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .glass-effect {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 40px rgba(59, 130, 246, 0.6);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
